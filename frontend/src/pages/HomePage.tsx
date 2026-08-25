@@ -1,29 +1,22 @@
 import React from 'react';
 import { PredictionForm } from '../components/PredictionForm';
-import { Sparkles, CheckCircle2, TrendingUp, ShieldAlert } from 'lucide-react';
+import { CheckCircle2, TrendingUp, ShieldAlert } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {/* Hero Section */}
-      <div className="text-center max-w-3xl mx-auto space-y-4 pt-4">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 bg-blue-100/70 border border-blue-200 text-blue-800 text-xs font-semibold rounded-full shadow-sm">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Powered by Scikit-Learn Random Forest Pipeline</span>
-        </div>
+      <div className="text-center max-w-3xl mx-auto pt-2 pb-2">
         <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
           Intelligent House Price Valuation
         </h1>
-        <p className="text-base md:text-lg text-slate-600">
-          Accurate market valuation across Indian real estate hubs trained on 170,000+ real listings.
-        </p>
       </div>
 
       {/* Form Container */}
       <PredictionForm />
 
       {/* Highlights Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pt-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pt-4">
         <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-start space-x-4">
           <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
             <CheckCircle2 className="w-5 h-5" />

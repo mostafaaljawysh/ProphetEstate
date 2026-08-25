@@ -1,26 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { checkHealth } from './api/predictionClient';
-import { Building, Activity, Globe } from 'lucide-react';
+import { Building } from 'lucide-react';
 
 export const App: React.FC = () => {
-  const [backendStatus, setBackendStatus] = useState<'checking' | 'connected' | 'error'>('checking');
-
-  useEffect(() => {
-    checkHealth()
-      .then(res => {
-        if (res.status === 'ok' && res.model_loaded) {
-          setBackendStatus('connected');
-        } else {
-          setBackendStatus('error');
-        }
-      })
-      .catch(() => setBackendStatus('error'));
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white">
       {/* Navigation Header */}
@@ -34,44 +19,8 @@ export const App: React.FC = () => {
               <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900">
                 ProphetEstate
               </span>
-              <span className="hidden sm:inline-block ml-2 text-xs font-semibold px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md border border-blue-100">
-                ML Web App
-              </span>
             </div>
           </Link>
-
-          {/* Status Indicator & Links */}
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-2 text-xs px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200">
-              <Activity className="w-3.5 h-3.5 text-slate-500" />
-              <span className="text-slate-600 font-medium">Backend:</span>
-              {backendStatus === 'checking' && (
-                <span className="text-amber-600 font-semibold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" /> Connecting...
-                </span>
-              )}
-              {backendStatus === 'connected' && (
-                <span className="text-emerald-600 font-semibold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" /> Model Ready
-                </span>
-              )}
-              {backendStatus === 'error' && (
-                <span className="text-rose-600 font-semibold flex items-center gap-1">
-                  <span className="w-2 h-2 rounded-full bg-rose-500" /> Offline (Port 8000)
-                </span>
-              )}
-            </div>
-
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="p-2 text-slate-500 hover:text-slate-800 transition"
-              title="Project Repository"
-            >
-              <Globe className="w-5 h-5" />
-            </a>
-          </div>
         </div>
       </header>
 

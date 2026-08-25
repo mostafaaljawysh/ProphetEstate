@@ -119,7 +119,6 @@ export const PredictionForm: React.FC = () => {
         </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-800">Property Valuation Form</h2>
-          <p className="text-sm text-slate-500">Provide property specifications to generate ML-driven market price estimates.</p>
         </div>
       </div>
 
