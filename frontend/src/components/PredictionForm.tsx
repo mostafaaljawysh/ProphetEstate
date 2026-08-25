@@ -14,8 +14,7 @@ import {
   ShieldCheck, 
   Tag, 
   AlertCircle, 
-  Loader2, 
-  Sparkles 
+  Loader2 
 } from 'lucide-react';
 
 const FURNISHING_OPTIONS = ['Semi-Furnished', 'Unfurnished', 'Furnished'];
@@ -317,10 +316,7 @@ export const PredictionForm: React.FC = () => {
                 <span>Generating Machine Learning Valuation...</span>
               </>
             ) : (
-              <>
-                <Sparkles className="w-5 h-5" />
-                <span>Estimate Property Price</span>
-              </>
+              <span>Estimate Property Price</span>
             )}
           </button>
         </div>
