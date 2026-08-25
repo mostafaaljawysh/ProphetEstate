@@ -3,29 +3,43 @@ import { Routes, Route, Link } from 'react-router-dom';
 import { HomePage } from './pages/HomePage';
 import { ResultPage } from './pages/ResultPage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { Building } from 'lucide-react';
 
 export const App: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-500 selection:text-white">
-      {/* Navigation Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200/80 shadow-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div className="min-h-screen flex flex-col selection:bg-[#7C5CFF] selection:text-white">
+      {/* Top Navigation */}
+      <header className="w-full border-b border-[var(--line)] backdrop-blur-md sticky top-0 z-50 bg-[var(--bg)]/80">
+        <div className="max-w-[1080px] mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+          {/* Logo Mark & Wordmark */}
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
-              <Building className="w-5 h-5" />
+            <div className="w-[26px] h-[26px] rounded-[6px] bg-[var(--accent)] flex items-center justify-center text-white font-heading font-bold text-sm shadow-sm group-hover:scale-105 transition">
+              P
             </div>
-            <div>
-              <span className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-900 to-indigo-900">
-                ProphetEstate
-              </span>
-            </div>
+            <span className="font-heading font-semibold text-lg tracking-tight text-[var(--text)]">
+              ProphetEstate
+            </span>
           </Link>
+
+          {/* Navigation Links & Sign In */}
+          <div className="flex items-center space-x-6">
+            <nav className="hidden md:flex items-center space-x-6 text-sm text-[var(--text-dim)] font-medium">
+              <Link to="/" className="hover:text-[var(--text)] transition">Valuation</Link>
+              <a href="#metrics" className="hover:text-[var(--text)] transition">Metrics</a>
+              <a href="#how-it-works" className="hover:text-[var(--text)] transition">About Pipeline</a>
+            </nav>
+
+            <button
+              type="button"
+              className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--line-2)] hover:border-[var(--line)] hover:bg-[var(--surface)] transition"
+            >
+              Sign in
+            </button>
+          </div>
         </div>
       </header>
 
       {/* Main Content Body */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+      <main className="flex-1 max-w-[1080px] w-full mx-auto px-6 md:px-10 py-10 md:py-16">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/result" element={<ResultPage />} />
@@ -34,10 +48,10 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white py-6 mt-12 text-center text-xs text-slate-500">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© 2026 ProphetEstate — End-to-End House Price Prediction</p>
-          <p className="text-slate-400">Scikit-Learn • FastAPI • React + TypeScript</p>
+      <footer className="border-t border-[var(--line)] py-8 mt-auto text-xs text-[var(--text-faint)]">
+        <div className="max-w-[1080px] mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p>© 2026 ProphetEstate — Machine Learning House Price Intelligence</p>
+          <p className="text-[var(--text-faint)]">Powered by Scikit-Learn Pipeline & FastAPI</p>
         </div>
       </footer>
     </div>

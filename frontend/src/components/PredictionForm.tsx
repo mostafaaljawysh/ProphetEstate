@@ -3,19 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { predictPrice } from '../api/predictionClient';
 import type { PredictionRequest } from '../types/prediction';
 import locationsData from '../locations.json';
-import { 
-  Building2, 
-  MapPin, 
-  Maximize2, 
-  Layers, 
-  Bath, 
-  Compass, 
-  Home, 
-  ShieldCheck, 
-  Tag, 
-  AlertCircle, 
-  Loader2 
-} from 'lucide-react';
+import { ArrowRight, Loader2, AlertCircle } from 'lucide-react';
 
 const FURNISHING_OPTIONS = ['Semi-Furnished', 'Unfurnished', 'Furnished'];
 const TRANSACTION_OPTIONS = ['Resale', 'New Property', 'Other'];
@@ -55,15 +43,15 @@ export const PredictionForm: React.FC = () => {
     }
 
     if (formData.floor_num < -2 || formData.floor_num > 100) {
-      newErrors.floor_num = 'Floor number must be between -2 (basement) and 100.';
+      newErrors.floor_num = 'Floor must be between -2 and 100.';
     }
 
     if (formData.bathroom < 1 || formData.bathroom > 20) {
-      newErrors.bathroom = 'Number of bathrooms must be between 1 and 20.';
+      newErrors.bathroom = 'Bathrooms must be between 1 and 20.';
     }
 
     if (formData.balcony < 0 || formData.balcony > 20) {
-      newErrors.balcony = 'Number of balconies must be between 0 and 20.';
+      newErrors.balcony = 'Balconies must be between 0 and 20.';
     }
 
     setErrors(newErrors);
@@ -77,7 +65,6 @@ export const PredictionForm: React.FC = () => {
       [name]: type === 'number' ? parseFloat(value) || 0 : value
     }));
     
-    // Clear inline error when typing
     if (errors[name]) {
       setErrors(prev => {
         const next = { ...prev };
@@ -111,41 +98,38 @@ export const PredictionForm: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-10 max-w-4xl mx-auto">
-      <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-slate-100">
-        <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
-          <Building2 className="w-6 h-6" />
-        </div>
-        <div>
-          <h2 className="text-2xl font-bold text-slate-800">Property Valuation Form</h2>
+    <div className="form-card overflow-hidden">
+      {/* Card Header */}
+      <div className="px-6 py-5 flex items-center justify-between">
+        <h2 className="font-heading font-semibold text-lg text-[var(--text)] tracking-tight">
+          Property Valuation Form
+        </h2>
+        {/* Model Ready Status Indicator */}
+        <div className="flex items-center space-x-2 text-xs text-[var(--text-faint)] font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>Model ready</span>
         </div>
       </div>
 
       {apiError && (
-        <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start space-x-3 text-red-700 animate-fadeIn">
-          <AlertCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
-          <div>
-            <h4 className="font-semibold text-sm">Prediction Request Failed</h4>
-            <p className="text-sm mt-0.5">{apiError}</p>
-          </div>
+        <div className="mx-6 mb-4 p-3 bg-red-950/40 border border-red-800/60 rounded-xl flex items-start space-x-3 text-red-200 text-xs">
+          <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
+          <p>{apiError}</p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit}>
+        {/* Form Fields arranged in 2-column grid with 1px border lines */}
+        <div className="form-grid">
           
-          {/* Location Dropdown */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-blue-500" /> Location / City
-            </label>
+          {/* Location */}
+          <div className="form-cell">
+            <label className="form-label">Location / City</label>
             <select
               name="location"
               value={formData.location}
               onChange={handleChange}
-              className={`w-full px-4 py-3 rounded-xl border ${
-                errors.location ? 'border-red-400 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'
-              } bg-slate-50 focus:bg-white text-slate-800 transition outline-none`}
+              className="form-select"
             >
               {locationsData.map(loc => (
                 <option key={loc} value={loc}>
@@ -153,14 +137,12 @@ export const PredictionForm: React.FC = () => {
                 </option>
               ))}
             </select>
-            {errors.location && <p className="text-xs text-red-500 mt-1">{errors.location}</p>}
+            {errors.location && <p className="text-[11px] text-red-400 mt-1">{errors.location}</p>}
           </div>
 
           {/* Carpet Area */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Maximize2 className="w-4 h-4 text-blue-500" /> Carpet / Usable Area (sqft)
-            </label>
+          <div className="form-cell">
+            <label className="form-label">Carpet Area (sqft)</label>
             <input
               type="number"
               name="carpet_area_sqft"
@@ -169,18 +151,14 @@ export const PredictionForm: React.FC = () => {
               placeholder="e.g. 1200"
               min="1"
               step="any"
-              className={`w-full px-4 py-3 rounded-xl border ${
-                errors.carpet_area_sqft ? 'border-red-400 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'
-              } bg-slate-50 focus:bg-white text-slate-800 transition outline-none`}
+              className="form-input"
             />
-            {errors.carpet_area_sqft && <p className="text-xs text-red-500 mt-1">{errors.carpet_area_sqft}</p>}
+            {errors.carpet_area_sqft && <p className="text-[11px] text-red-400 mt-1">{errors.carpet_area_sqft}</p>}
           </div>
 
-          {/* Floor Number */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-blue-500" /> Floor Level (0 = Ground, -1 = Basement)
-            </label>
+          {/* Floor Level */}
+          <div className="form-cell">
+            <label className="form-label">Floor Level</label>
             <input
               type="number"
               name="floor_num"
@@ -188,18 +166,15 @@ export const PredictionForm: React.FC = () => {
               onChange={handleChange}
               min="-2"
               max="100"
-              className={`w-full px-4 py-3 rounded-xl border ${
-                errors.floor_num ? 'border-red-400 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'
-              } bg-slate-50 focus:bg-white text-slate-800 transition outline-none`}
+              placeholder="0 for Ground"
+              className="form-input"
             />
-            {errors.floor_num && <p className="text-xs text-red-500 mt-1">{errors.floor_num}</p>}
+            {errors.floor_num && <p className="text-[11px] text-red-400 mt-1">{errors.floor_num}</p>}
           </div>
 
           {/* Bathrooms */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Bath className="w-4 h-4 text-blue-500" /> Bathrooms
-            </label>
+          <div className="form-cell">
+            <label className="form-label">Bathrooms</label>
             <input
               type="number"
               name="bathroom"
@@ -207,18 +182,14 @@ export const PredictionForm: React.FC = () => {
               onChange={handleChange}
               min="1"
               max="20"
-              className={`w-full px-4 py-3 rounded-xl border ${
-                errors.bathroom ? 'border-red-400 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'
-              } bg-slate-50 focus:bg-white text-slate-800 transition outline-none`}
+              className="form-input"
             />
-            {errors.bathroom && <p className="text-xs text-red-500 mt-1">{errors.bathroom}</p>}
+            {errors.bathroom && <p className="text-[11px] text-red-400 mt-1">{errors.bathroom}</p>}
           </div>
 
           {/* Balconies */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Home className="w-4 h-4 text-blue-500" /> Balconies
-            </label>
+          <div className="form-cell">
+            <label className="form-label">Balconies</label>
             <input
               type="number"
               name="balcony"
@@ -226,23 +197,19 @@ export const PredictionForm: React.FC = () => {
               onChange={handleChange}
               min="0"
               max="20"
-              className={`w-full px-4 py-3 rounded-xl border ${
-                errors.balcony ? 'border-red-400 focus:ring-red-200' : 'border-slate-200 focus:ring-blue-100 focus:border-blue-500'
-              } bg-slate-50 focus:bg-white text-slate-800 transition outline-none`}
+              className="form-input"
             />
-            {errors.balcony && <p className="text-xs text-red-500 mt-1">{errors.balcony}</p>}
+            {errors.balcony && <p className="text-[11px] text-red-400 mt-1">{errors.balcony}</p>}
           </div>
 
-          {/* Furnishing Status */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Home className="w-4 h-4 text-blue-500" /> Furnishing Status
-            </label>
+          {/* Furnishing */}
+          <div className="form-cell">
+            <label className="form-label">Furnishing</label>
             <select
               name="furnishing"
               value={formData.furnishing}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-slate-800 transition outline-none focus:border-blue-500"
+              className="form-select"
             >
               {FURNISHING_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -250,16 +217,14 @@ export const PredictionForm: React.FC = () => {
             </select>
           </div>
 
-          {/* Transaction Type */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Tag className="w-4 h-4 text-blue-500" /> Transaction Type
-            </label>
+          {/* Transaction */}
+          <div className="form-cell">
+            <label className="form-label">Transaction</label>
             <select
               name="transaction"
               value={formData.transaction}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-slate-800 transition outline-none focus:border-blue-500"
+              className="form-select"
             >
               {TRANSACTION_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -267,16 +232,14 @@ export const PredictionForm: React.FC = () => {
             </select>
           </div>
 
-          {/* Ownership Type */}
-          <div>
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-blue-500" /> Ownership
-            </label>
+          {/* Ownership */}
+          <div className="form-cell">
+            <label className="form-label">Ownership</label>
             <select
               name="ownership"
               value={formData.ownership}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-slate-800 transition outline-none focus:border-blue-500"
+              className="form-select"
             >
               {OWNERSHIP_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -285,15 +248,13 @@ export const PredictionForm: React.FC = () => {
           </div>
 
           {/* Facing Direction */}
-          <div className="md:col-span-2">
-            <label className="block text-sm font-semibold text-slate-700 mb-2 flex items-center gap-2">
-              <Compass className="w-4 h-4 text-blue-500" /> Property Facing Direction
-            </label>
+          <div className="form-cell full-width">
+            <label className="form-label">Facing Direction</label>
             <select
               name="facing"
               value={formData.facing}
               onChange={handleChange}
-              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-slate-800 transition outline-none focus:border-blue-500"
+              className="form-select"
             >
               {FACING_OPTIONS.map(opt => (
                 <option key={opt} value={opt}>{opt}</option>
@@ -303,20 +264,23 @@ export const PredictionForm: React.FC = () => {
 
         </div>
 
-        {/* Submit Button */}
-        <div className="pt-4">
+        {/* Submit Button Section */}
+        <div className="p-6 bg-[var(--surface)]">
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 px-6 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-blue-500/25 transition duration-200 flex items-center justify-center space-x-2 disabled:opacity-70 disabled:cursor-not-allowed"
+            className="w-full py-3.5 px-6 btn-accent text-sm flex items-center justify-center space-x-2 font-heading"
           >
             {loading ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
-                <span>Generating Machine Learning Valuation...</span>
+                <Loader2 className="w-4 h-4 animate-spin text-white" />
+                <span>Calculating Valuation...</span>
               </>
             ) : (
-              <span>Estimate Property Price</span>
+              <>
+                <span>Estimate Property Price</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
             )}
           </button>
         </div>

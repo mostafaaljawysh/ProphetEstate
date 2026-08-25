@@ -1,51 +1,68 @@
 import React from 'react';
 import { PredictionForm } from '../components/PredictionForm';
-import { CheckCircle2, TrendingUp, ShieldAlert } from 'lucide-react';
 
 export const HomePage: React.FC = () => {
   return (
-    <div className="space-y-10">
-      {/* Hero Section */}
-      <div className="text-center max-w-3xl mx-auto pt-2 pb-2">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-          Intelligent House Price Valuation
-        </h1>
+    <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-14 items-start">
+      {/* Left Column: Hero Content & Metrics */}
+      <div className="space-y-8 lg:sticky lg:top-28">
+        {/* Kicker Pill Badge */}
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-line)]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+          <span className="text-xs font-semibold tracking-wide text-[var(--accent)] uppercase font-heading">
+            AI-Driven Real Estate Analytics
+          </span>
+        </div>
+
+        {/* Big Headline */}
+        <div className="space-y-4">
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] font-semibold text-[var(--text)] tracking-[-0.02em] leading-[1.06]">
+            Intelligent House Price <span className="text-[var(--accent)]">Valuation</span>
+          </h1>
+          <p className="text-base text-[var(--text-dim)] leading-relaxed max-w-lg">
+            High-precision algorithmic property valuation powered by machine learning pipelines trained on verified listings across major Indian metropolitan areas.
+          </p>
+        </div>
+
+        {/* Row of 3 Stat Metrics */}
+        <div id="metrics" className="grid grid-cols-3 gap-4 pt-4 border-t border-[var(--line)] max-w-lg">
+          <div>
+            <div className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)]">
+              93.5%
+            </div>
+            <div className="text-xs text-[var(--text-faint)] mt-1 font-medium">
+              R² Accuracy
+            </div>
+          </div>
+
+          <div>
+            <div className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)]">
+              187K+
+            </div>
+            <div className="text-xs text-[var(--text-faint)] mt-1 font-medium">
+              Real Listings
+            </div>
+          </div>
+
+          <div>
+            <div className="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)]">
+              50+
+            </div>
+            <div className="text-xs text-[var(--text-faint)] mt-1 font-medium">
+              Indian Cities
+            </div>
+          </div>
+        </div>
+
+        {/* Feature Highlights / Info */}
+        <div id="how-it-works" className="pt-2 text-xs text-[var(--text-faint)] leading-relaxed max-w-md hidden sm:block">
+          Pipeline encapsulates multi-tier cleaning, area normalization, and non-linear ensemble regression with zero training-serving skew.
+        </div>
       </div>
 
-      {/* Form Container */}
-      <PredictionForm />
-
-      {/* Highlights Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto pt-4">
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg">
-            <CheckCircle2 className="w-5 h-5" />
-          </div>
-          <div>
-            <h4 className="font-semibold text-slate-800 text-sm">Real Market Pricing</h4>
-            <p className="text-xs text-slate-500 mt-1">Trained on real property listings spanning 50+ major Indian cities & zones.</p>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-lg">
-            <TrendingUp className="w-5 h-5" />
-          </div>
-          <div>
-            <h4 className="font-semibold text-slate-800 text-sm">93.5% R² Accuracy</h4>
-            <p className="text-xs text-slate-500 mt-1">Validated on 34,800+ test records with zero data leakage.</p>
-          </div>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-start space-x-4">
-          <div className="p-3 bg-purple-50 text-purple-600 rounded-lg">
-            <ShieldAlert className="w-5 h-5" />
-          </div>
-          <div>
-            <h4 className="font-semibold text-slate-800 text-sm">End-to-End Pipeline</h4>
-            <p className="text-xs text-slate-500 mt-1">Direct inference via bundled ColumnTransformer preprocessing pipeline.</p>
-          </div>
-        </div>
+      {/* Right Column: The Valuation Form Card */}
+      <div className="w-full">
+        <PredictionForm />
       </div>
     </div>
   );
