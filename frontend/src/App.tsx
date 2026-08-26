@@ -20,21 +20,13 @@ export const App: React.FC = () => {
             </span>
           </Link>
 
-          {/* Navigation Links & Sign In */}
-          <div className="flex items-center space-x-6">
-            <nav className="hidden md:flex items-center space-x-6 text-sm text-[var(--text-dim)] font-medium">
-              <Link to="/" className="hover:text-[var(--text)] transition">Valuation</Link>
-              <a href="#metrics" className="hover:text-[var(--text)] transition">Metrics</a>
-              <a href="#how-it-works" className="hover:text-[var(--text)] transition">About Pipeline</a>
-            </nav>
-
-            <button
-              type="button"
-              className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--line-2)] hover:border-[var(--line)] hover:bg-[var(--surface)] transition"
-            >
-              Sign in
-            </button>
-          </div>
+          {/* Sign In Button */}
+          <button
+            type="button"
+            className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text)] border border-[var(--line-2)] hover:border-[var(--line)] hover:bg-[var(--surface)] transition"
+          >
+            Sign in
+          </button>
         </div>
       </header>
 

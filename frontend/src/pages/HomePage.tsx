@@ -6,14 +6,6 @@ export const HomePage: React.FC = () => {
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-14 items-start">
       {/* Left Column: Hero Content & Metrics */}
       <div className="space-y-8 lg:sticky lg:top-28">
-        {/* Kicker Pill Badge */}
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-line)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-          <span className="text-xs font-semibold tracking-wide text-[var(--accent)] uppercase font-heading">
-            AI-Driven Real Estate Analytics
-          </span>
-        </div>
-
         {/* Big Headline */}
         <div className="space-y-4">
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-[48px] font-semibold text-[var(--text)] tracking-[-0.02em] leading-[1.06]">

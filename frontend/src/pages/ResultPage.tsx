@@ -31,17 +31,7 @@ export const ResultPage: React.FC = () => {
   const { prediction, inputs } = state;
 
   return (
-    <div className="max-w-[600px] mx-auto space-y-4 animate-fadeIn">
-      {/* Small "Estimate complete" Kicker Pill above the card */}
-      <div className="flex justify-center">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-soft)] border border-[var(--accent-line)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-          <span className="text-xs font-semibold tracking-wide text-[var(--accent)] uppercase font-heading">
-            Estimate Complete
-          </span>
-        </div>
-      </div>
-
+    <div className="max-w-[600px] mx-auto animate-fadeIn">
       {/* Result Card */}
       <div className="result-card p-8 sm:p-10 space-y-8">
         
@@ -125,23 +115,15 @@ export const ResultPage: React.FC = () => {
 
         </div>
 
-        {/* Action Buttons */}
-        <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+        {/* Action Button */}
+        <div className="pt-2">
           <button
             onClick={() => navigate('/')}
-            className="flex-1 py-3 px-5 btn-accent text-sm flex items-center justify-center space-x-2 font-heading"
+            className="w-full py-3.5 px-6 btn-accent text-sm flex items-center justify-center space-x-2 font-heading"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Make Another Prediction</span>
           </button>
-          
-          <Link
-            to="/"
-            className="py-3 px-5 rounded-[11px] text-sm font-heading font-medium bg-[var(--surface-2)] text-[var(--text)] border border-[var(--line-2)] hover:bg-[var(--surface)] transition flex items-center justify-center space-x-2"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Return Home</span>
-          </Link>
         </div>
 
       </div>
