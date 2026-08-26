@@ -12,7 +12,7 @@ export const HomePage: React.FC = () => {
             Intelligent House Price <span className="text-[var(--accent)]">Valuation</span>
           </h1>
           <p className="text-base text-[var(--text-dim)] leading-relaxed max-w-lg">
-            High-precision algorithmic property valuation powered by machine learning pipelines trained on verified listings across major Indian metropolitan areas.
+            Trained on 187,000+ real property listings from across India. Enter your property's details and get a market price estimate in seconds.
           </p>
         </div>
 
@@ -44,11 +44,6 @@ export const HomePage: React.FC = () => {
               Indian Cities
             </div>
           </div>
-        </div>
-
-        {/* Feature Highlights / Info */}
-        <div id="how-it-works" className="pt-2 text-xs text-[var(--text-faint)] leading-relaxed max-w-md hidden sm:block">
-          Pipeline encapsulates multi-tier cleaning, area normalization, and non-linear ensemble regression with zero training-serving skew.
         </div>
       </div>
 
