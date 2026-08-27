@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     ]
     MODEL_PATH: str = "models/house_price.pkl"
     LOCATIONS_PATH: str = "locations.json"
+    
+    # Database and JWT Authentication
+    DATABASE_URL: str = "sqlite:///./app.db"
+    JWT_SECRET_KEY: str = "super-secret-key-change-in-production-house-price-2026"
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
 
     model_config = SettingsConfigDict(
         case_sensitive=True,

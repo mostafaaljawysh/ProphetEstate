@@ -1,364 +1,364 @@
-# House Price Prediction — End-to-End Machine Learning Web Application
+# ProphetEstate
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.141.1-009688.svg?style=flat&logo=FastAPI&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-19.0-61DAFB.svg?style=flat&logo=React&logoColor=black)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6.svg?style=flat&logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9.0-F7931E.svg?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.0-38B2AC.svg?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+End-to-end machine learning application for predicting residential property prices in Indian metropolitan markets.
+
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-
-An enterprise-grade, end-to-end Machine Learning web application designed to predict residential property prices in India based on real listing attributes (carpet area, floor level, bathrooms, balconies, furnishing, transaction type, ownership, facing direction, and localized metropolitan area).
-
-The system features an automated data cleaning and feature engineering pipeline, an encapsulated Scikit-Learn `Pipeline` with zero training-serving skew, a robust **FastAPI** backend, and a modern, responsive **React + TypeScript + Vite** frontend.
-
----
-
-## 📋 Table of Contents
-- [1. Project Overview & Problem Statement](#1-project-overview--problem-statement)
-- [2. System Architecture](#2-system-architecture)
-- [3. Tech Stack](#3-tech-stack)
-- [4. Project Structure](#4-project-structure)
-- [5. Dataset Details & Download Instructions](#5-dataset-details--download-instructions)
-- [6. Machine Learning Pipeline & Performance](#6-machine-learning-pipeline--performance)
-- [7. Backend Setup (FastAPI)](#7-backend-setup-fastapi)
-- [8. Frontend Setup (React + TypeScript)](#8-frontend-setup-react--typescript)
-- [9. Environment Variables](#9-environment-variables)
-- [10. API Reference & cURL Examples](#10-api-reference--curl-examples)
-- [11. Testing](#11-testing)
-- [12. Docker Deployment](#12-docker-deployment)
-- [13. Limitations & Future Improvements](#13-limitations--future-improvements)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.9.0-F7931E.svg?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.141.1-009688.svg?style=flat&logo=FastAPI&logoColor=white)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-19.2-61DAFB.svg?style=flat&logo=React&logoColor=black)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6.svg?style=flat&logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
 
 ---
 
-## 1. Project Overview & Problem Statement
+##  Screenshots
 
-### Problem Statement
-Real estate pricing in India is characterized by significant non-linearities, wide unit variations (Lakhs vs. Crores, sqft vs. sqm vs. sqyrd), high-cardinality geographic micro-markets, and unstructured text listings. Traditional valuation models struggle with data contamination, extreme unit errors, and disparate categorical encoding.
+### landing-hero
 
-### Solution
-This application builds a complete automated pipeline that:
-1. Ingests 187,000+ real property listings.
-2. Normalizes non-standard Indian monetary formats (`Lac` $\to 10^5$, `Cr` $\to 10^7$) and area units into square feet.
-3. Groups 80+ high-cardinality locations into the top 50 metropolitan zones with fallback handling.
-4. Trims extreme price-per-square-foot statistical outliers ($[1^{\text{st}}, 99^{\text{th}}]$ percentiles).
-5. Encapsulates preprocessing (`SimpleImputer`, `StandardScaler`, `OneHotEncoder`) directly inside a single serialized Scikit-Learn `Pipeline`.
-6. Deploys a high-throughput **FastAPI** REST API with Pydantic validation and startup model caching.
-7. Delivers an interactive **React + TypeScript** web client with client-side validation and responsive Indian currency formatting.
+![landing-hero](screenshots/landing-hero.png)
+
+###  methodology
+
+![methodology](screenshots/methodology.png)
+
+### coverage
+
+![coverage](screenshots/coverage.png)
+
+###  signin
+
+![signin](screenshots/signin.png)
+
+###  valuation-form
+
+![valuation-form](screenshots/valuation-form.png)
+
+###  valuation-result
+
+![valuation-result](screenshots/valuation-result.png)
 
 ---
 
-## 2. System Architecture
+## At a Glance
 
-```mermaid
-flowchart TD
-    User([User / Browser])
-    
-    subgraph Frontend ["Frontend (React + TypeScript + Vite)"]
-        Form[PredictionForm Component]
-        Client[API Client / predictionClient.ts]
-        Result[ResultPage Component]
-        Locations[locations.json]
-    end
-    
-    subgraph Backend ["Backend (FastAPI REST API)"]
-        FastAPIApp[FastAPI Lifespan Startup]
-        Routes[POST /predict & GET /health]
-        PreprocessService[Preprocessing Service\nrequest_to_dataframe]
-        InferenceService[Inference Service\nmodel_service]
-    end
-    
-    subgraph ML ["Machine Learning Pipeline"]
-        PKL[(Saved Pipeline: house_price.pkl)]
-        CT[ColumnTransformer\nImputer + Scaler + OneHotEncoder]
-        RF[RandomForestRegressor\nn_estimators=100, max_depth=20]
-    end
+| | |
+| :--- | :--- |
+| **Problem** | Indian residential property price prediction |
+| **Dataset** | ~187,000 raw listings |
+| **Selected model** | Random Forest Regressor |
+| **Holdout R²** | 0.9372 |
+| **MAE** | ₹1,020,570.90 (~₹10.21 Lakhs) |
+| **Backend** | FastAPI |
+| **Frontend** | React + TypeScript |
+| **Authentication** | JWT |
+| **Automated tests** | 14 |
 
-    User -->|Enters Property Details| Form
-    Locations -->|Populates City Dropdown| Form
-    Form -->|Validates Input| Client
-    Client -->|HTTP POST JSON| Routes
-    FastAPIApp -->|Loads at Startup| PKL
-    Routes --> PreprocessService
-    PreprocessService -->|Builds 1-Row DataFrame| InferenceService
-    InferenceService -->|Feeds Data| PKL
-    PKL --> CT
-    CT --> RF
-    RF -->|Returns INR Prediction| InferenceService
-    InferenceService -->|Formatted Price + ₹/sqft| Routes
-    Routes -->|HTTP 200 JSON| Client
-    Client -->|Renders State| Result
-    Result -->|Displays Valuation| User
+---
+
+## Overview
+
+Valuing residential real estate in India involves non-linear pricing dynamics, area units that vary by listing (sqft, sqm, sqyrd), currency written as Lakhs and Crores, and wide price variance across metropolitan micro-markets.
+
+ProphetEstate addresses this end to end: a Scikit-Learn regression pipeline is trained on real property listings, exported as a single artifact, and served through a FastAPI backend. A React and TypeScript frontend lets a signed-in user enter property specifications (location, carpet area, floor, furnishing, and similar attributes) and receive a predicted market price along with a price-per-square-foot figure. The trained model is not just a notebook result — it is integrated into a working authenticated web application.
+
+---
+
+## Key Features
+
+- **Data cleaning and normalization** — numeric INR values are extracted from text amounts (`"42 Lac"`, `"1.60 Cr"`), and area units (`sqm`, `sqyrd`) are converted to standard square feet.
+- **Leakage-free preprocessing** — location aggregation (top-50 cities) and outlier thresholds (1st–99th percentile) are computed strictly from the training split.
+- **Single-artifact inference** — the fitted `ColumnTransformer` and `RandomForestRegressor` are serialized together (`house_price.pkl`), so training and inference use identical transformations.
+- **FastAPI REST API** — Pydantic v2 schemas, startup model caching, JWT bearer authentication.
+- **React + TypeScript frontend** — dynamic city dropdowns, client-side validation, Indian currency formatting.
+- **Automated test suite** — 14 integration tests covering authentication and prediction paths.
+
+---
+
+## Machine Learning Pipeline
+
+```text
+Raw Dataset (187,000+ Listings)
+         ↓
+Data Cleaning (Price & Area Normalization)
+         ↓
+Feature Engineering
+         ↓
+Outlier Filtering (1st–99th Percentile, Train Data Only)
+         ↓
+Train / Test Split (80% / 20%)
+         ↓
+Leakage-Free Preprocessing (ColumnTransformer)
+         ↓
+Model Benchmarking (Linear Regression, Gradient Boosting, Random Forest)
+         ↓
+Random Forest Selection + 5-Fold Cross-Validation
+         ↓
+Serialized Pipeline Export (house_price.pkl + locations.json)
+         ↓
+FastAPI Inference
+```
+
+**Preprocessing:** a single `ColumnTransformer` applies median imputation and standard scaling to numeric features, and most-frequent imputation with one-hot encoding to categorical features. Because it is fit only on the training split, the same fitted transformations apply identically at inference time — no separate logic to keep in sync, and no leakage from test data into training statistics.
+
+---
+
+## Model Performance
+
+All models were evaluated on an isolated 20% holdout test set:
+
+| Model | MAE (INR) | RMSE (INR) | R² Score |
+| :--- | :---: | :---: | :---: |
+| **Random Forest Regressor (selected)** | **₹10.21 Lakhs** | **₹30.72 Lakhs** | **0.9372** |
+| Gradient Boosting Regressor | ₹14.84 Lakhs | ₹32.12 Lakhs | 0.9314 |
+| Linear Regression | ₹41.27 Lakhs | ₹69.11 Lakhs | 0.6822 |
+
+**5-Fold Cross-Validation R² (Random Forest):** `0.9051 ± 0.0079`
+
+Random Forest was selected because it produced the lowest MAE and RMSE and the highest R² of the three candidates. R² of 0.9372 means the model explains about 93.7% of the variance in price on the holdout set — it is not the same as "93.72% accurate," and MAE/RMSE are the more direct measures of typical prediction error (roughly ₹10–31 Lakhs, depending on the metric). The close agreement between the holdout R² and the 5-fold cross-validation R² suggests the result is reasonably stable rather than an artifact of one particular train/test split. These figures reflect the provided historical dataset and holdout set only, not a guarantee of accuracy on current market conditions.
+
+---
+
+## System Architecture
+
+```text
+User
+ ↓
+React + TypeScript Frontend (Vite)
+ ↓
+FastAPI
+ ├── Authentication (JWT)
+ ├── Request Validation (Pydantic v2)
+ └── Prediction
+       ↓
+Inference Service
+       ↓
+Scikit-Learn Pipeline (house_price.pkl)
+       ↓
+Random Forest Regressor
+       ↓
+Predicted Price (INR ₹)
+
+SQLite (app.db) stores user accounts for authentication.
 ```
 
 ---
 
-## 3. Tech Stack
+## Tech Stack
 
-- **Machine Learning & Data Science**: Python 3.11, Pandas, NumPy, Scikit-Learn 1.9.0, Matplotlib, Seaborn, Joblib.
-- **Backend**: FastAPI 0.141.1, Uvicorn, Pydantic v2, Pydantic-Settings, Pytest, HTTPX.
-- **Frontend**: React 19, TypeScript, Vite, TailwindCSS v4, React Router DOM, Lucide Icons.
-- **Containerization & Tooling**: Docker, Git.
+| Layer | Technologies |
+| :--- | :--- |
+| **Machine learning** | Python 3.11, Scikit-Learn 1.9.0, Pandas, NumPy, Matplotlib, Seaborn, Joblib, Jupyter |
+| **Backend** | FastAPI 0.141.1, Uvicorn, Pydantic v2 |
+| **Frontend** | React 19.2, TypeScript 5.0+, Vite 8.2, Tailwind CSS v4, Lucide React, React Router DOM 7 |
+| **Database & authentication** | SQLAlchemy 2.0, SQLite, Passlib (bcrypt), Python-Jose (JWT) |
+| **Testing** | Pytest 9.1, HTTPX |
 
 ---
 
-## 4. Project Structure
+## Project Structure
 
 ```text
 house-price-project/
-├── .gitignore
-├── README.md
-├── notebooks/
-│   ├── data/
-│   │   └── .gitkeep                 # CSV is excluded via .gitignore
-│   └── house_price_model.ipynb     # Comprehensive, runnable report notebook
-│
 ├── backend/
 │   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                  # FastAPI app with CORS & lifespan model loader
-│   │   ├── api/
-│   │   │   ├── __init__.py
-│   │   │   └── routes/
-│   │   │       ├── __init__.py
-│   │   │       └── prediction.py    # GET /health, POST /predict endpoints
-│   │   ├── core/
-│   │   │   ├── __init__.py
-│   │   │   └── config.py            # Pydantic-Settings environment configuration
-│   │   ├── schemas/
-│   │   │   ├── __init__.py
-│   │   │   └── prediction.py        # Pydantic request/response validation schemas
-│   │   ├── services/
-│   │   │   ├── __init__.py
-│   │   │   ├── preprocessing.py     # Request-to-DataFrame converter & location mapper
-│   │   │   └── inference.py         # Model loader, predictor & INR price formatter
-│   │   └── utils/
-│   │       ├── __init__.py
-│   │       └── logging_config.py    # Structured logging handler
-│   │
-│   ├── models/
-│   │   └── house_price.pkl          # Exported Scikit-Learn Pipeline
-│   ├── locations.json               # Exported Top-50 locations metadata
-│   ├── tests/
-│   │   ├── __init__.py
-│   │   └── test_prediction.py       # Pytest suite with 5 integration tests
-│   ├── requirements.txt             # Pinned backend dependencies
-│   ├── .env.example
-│   └── Dockerfile
-│
-└── frontend/
-    ├── src/
-    │   ├── api/
-    │   │   └── predictionClient.ts  # Fetch API client with VITE_API_BASE_URL
-    │   ├── components/
-    │   │   └── PredictionForm.tsx   # Interactive property valuation form
-    │   ├── pages/
-    │   │   ├── HomePage.tsx         # Hero banner & valuation form
-    │   │   ├── ResultPage.tsx       # Formatted INR valuation card & attribute recap
-    │   │   └── NotFoundPage.tsx     # 404 handler
-    │   ├── types/
-    │   │   └── prediction.ts        # TypeScript schemas mirroring backend
-    │   ├── locations.json           # Populates dropdown dynamically
-    │   ├── App.tsx                  # Header, health status monitor, routes & footer
-    │   ├── main.tsx                 # BrowserRouter entrypoint
-    │   └── index.css                # TailwindCSS v4 stylesheet
-    ├── .env.example
-    ├── package.json
-    ├── tailwind.config.js
-    └── vite.config.ts
+│   │   ├── api/routes/        # Auth and prediction endpoints
+│   │   ├── core/               # Config, database setup, JWT security
+│   │   ├── models/              # SQLAlchemy user models
+│   │   ├── schemas/             # Pydantic request/response schemas
+│   │   └── services/            # Preprocessing & inference service
+│   ├── models/                  # Exported house_price.pkl
+│   ├── tests/                   # Pytest test suite
+│   ├── locations.json           # Active city list
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── api/                 # HTTP clients for backend endpoints
+│   │   ├── components/          # Reusable UI & form components
+│   │   ├── context/              # Auth state provider
+│   │   ├── pages/                # Landing, Valuation, Result, Auth pages
+│   │   └── types/                # TypeScript interfaces
+│   └── package.json
+├── notebooks/
+│   ├── data/                    # Dataset directory (CSV gitignored)
+│   └── house_price_model.ipynb  # Reproducible ML pipeline notebook
+└── README.md
 ```
 
 ---
 
-## 5. Dataset Details & Download Instructions
+## Dataset & Reproduction
 
-The model is trained on the real property listings dataset from India by **Juhi Bhojani** (~187,000 raw rows).
+The model is trained on a real Indian property listings dataset (~187,000 raw rows) by **Juhi Bhojani** on Kaggle. The CSV file is intentionally not committed to Git.
 
-### Download Steps
-1. Visit the Kaggle dataset page: [House Price Dataset (Juhi Bhojani)](https://www.kaggle.com/datasets/juhibhojani/house-price).
-2. Download `house_prices.csv`.
-3. Place the file in the project dataset directory:
+1. Download `house_prices.csv` from [Kaggle: House Price Dataset (Juhi Bhojani)](https://www.kaggle.com/datasets/juhibhojani/house-price).
+2. Place it at `notebooks/data/house_prices.csv`.
+3. Run the notebook end to end:
    ```bash
-   mkdir -p notebooks/data
-   cp /path/to/downloaded/house_prices.csv notebooks/data/house_prices.csv
+   cd notebooks
+   jupyter notebook house_price_model.ipynb
    ```
-*(Note: As per standard best practices, `house_prices.csv` is excluded from Git via `.gitignore`.)*
+4. Running all cells trains the candidate models, evaluates metrics, and exports `backend/models/house_price.pkl` and `backend/locations.json`.
+
+Reproducing the exact reported metrics depends on using the same source CSV and running the notebook without modification.
 
 ---
 
-## 6. Machine Learning Pipeline & Performance
-
-### Data Preprocessing & Cleaning
-- **Price Target**: Messy text amounts like `"42 Lac"`, `"1.40 Cr"`, `"45,00,000"` parsed to exact INR floats. Non-price strings (`"Call for Price"`) removed.
-- **Area Normalization**: Extracted values from `Carpet Area` and `Super Area`, standardizing `sqm` ($1\text{ sqm} \approx 10.764\text{ sqft}$) and `sqyrd` ($1\text{ sqyrd} = 9\text{ sqft}$) to standard square feet.
-- **Floor Level**: Converted `"Ground"` $\to 0$, `"Basement"` $\to -1$, and `"3 out of 10"` $\to 3$.
-- **High Cardinality**: Filtered locations into the top 50 metropolitan zones, aggregating all other locations into `'other'`.
-- **Outlier Trimming**: Removed entries outside the $[1^{\text{st}}, 99^{\text{th}}]$ percentiles of Price/sqft ($\approx ₹2,263/\text{sqft}$ to $₹33,882/\text{sqft}$).
-
-### Model Benchmark & Evaluation Results
-All models were evaluated on an isolated **20% holdout test set (34,855 samples)** with zero data leakage:
-
-| Model | MAE (INR) | RMSE (INR) | $R^2$ Score | Selection Reason |
-| :--- | :--- | :--- | :--- | :--- |
-| **Random Forest Regressor (Chosen)** | **₹10.10 Lakhs** (`1,010,329.68`) | **₹31.38 Lakhs** (`3,138,018.82`) | **0.9358** | **Best performance**, accurately modeling non-linear interactions across urban Indian micro-markets. |
-| **Gradient Boosting Regressor** | ₹14.82 Lakhs (`1,482,105.40`) | ₹42.15 Lakhs (`4,215,800.12`) | 0.8841 | Strong baseline, but lower variance explanation in dense metro areas. |
-| **Linear Regression** | ₹41.13 Lakhs (`4,113,405.67`) | ₹69.83 Lakhs (`6,983,813.27`) | 0.6821 | Linear baseline unable to capture localized non-linear pricing jumps. |
-
-- **5-Fold Cross Validation Mean $R^2$**: `0.8969` ($\pm 0.0298$).
-
----
-
-## 7. Backend Setup (FastAPI)
+## Getting Started
 
 ### Prerequisites
-- Python 3.11+
-- Virtual environment tool (`venv` or `uv`)
 
-### Installation & Run
-```bash
-# 1. Navigate to backend directory
+- Python 3.11+
+- Node.js 18.0+ and npm
+
+### Backend (Windows)
+
+```bat
 cd backend
 
-# 2. Create and activate virtual environment
 python -m venv .venv
-# On Windows:
 .venv\Scripts\activate
-# On Linux/macOS:
-source .venv/bin/activate
 
-# 3. Install pinned dependencies
 pip install -r requirements.txt
+copy .env.example .env
 
-# 4. Copy environment configuration
-cp .env.example .env
-
-# 5. Start FastAPI development server
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
-API Documentation will be accessible at: `http://localhost:8000/docs`.
 
----
+<details>
+<summary>macOS / Linux</summary>
 
-## 8. Frontend Setup (React + TypeScript)
-
-### Prerequisites
-- Node.js 18+ & npm
-
-### Installation & Run
 ```bash
-# 1. Navigate to frontend directory
-cd frontend
-
-# 2. Install dependencies
-npm install
-
-# 3. Copy environment configuration
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-# 4. Start Vite development server
+</details>
+
+- API: `http://localhost:8000`
+- Swagger docs: `http://localhost:8000/docs`
+- ReDoc docs: `http://localhost:8000/redoc`
+
+### Frontend
+
+```bash
+cd frontend
+npm install
 npm run dev
 ```
-The React web application will start at: `http://localhost:5173`.
+
+- Application: `http://localhost:5173`
 
 ---
 
-## 9. Environment Variables
+## API Reference
+
+```http
+GET  /health
+POST /auth/signup
+POST /auth/login
+GET  /auth/me
+POST /predict
+```
+
+**Example — `POST /predict`:**
+
+```http
+POST /predict
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "location": "bangalore",
+  "carpet_area_sqft": 1400.0,
+  "floor_num": 5,
+  "bathroom": 3,
+  "balcony": 2,
+  "furnishing": "Semi-Furnished",
+  "transaction": "Resale",
+  "ownership": "Freehold",
+  "facing": "North-East"
+}
+```
+
+```json
+{
+  "predicted_price": 9850000.0,
+  "formatted_price_inr": "₹98.50 Lakhs",
+  "price_per_sqft": 7035.71
+}
+```
+
+---
+
+## Environment Variables
+
+Real secrets are never committed. Set them in a local `.env` file only — `.env` is gitignored.
 
 ### Backend (`backend/.env`)
-| Variable | Default Value | Description |
-| :--- | :--- | :--- |
-| `PROJECT_NAME` | `House Price Prediction API` | Service Title |
-| `VERSION` | `1.0.0` | API Version |
-| `MODEL_PATH` | `models/house_price.pkl` | Path to serialized Scikit-Learn pipeline |
-| `LOCATIONS_PATH` | `locations.json` | Path to valid location metadata |
-| `ALLOWED_ORIGINS` | `["http://localhost:5173", "*"]` | Allowed CORS origins |
+
+| Variable | Default | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `PROJECT_NAME` | `House Price Prediction API` | No | Application title for OpenAPI docs |
+| `VERSION` | `1.0.0` | No | API version string |
+| `MODEL_PATH` | `models/house_price.pkl` | No | Path to exported model pipeline |
+| `LOCATIONS_PATH` | `locations.json` | No | Path to supported locations JSON |
+| `DATABASE_URL` | `sqlite:///./app.db` | No | SQLAlchemy database connection string |
+| `JWT_SECRET_KEY` | `<your-secret-key>` | **Yes (secret)** | Signing key for JWTs — generate your own value, never commit it |
+| `JWT_ALGORITHM` | `HS256` | No | JWT signature algorithm |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `10080` | No | Access token lifespan in minutes (7 days) |
 
 ### Frontend (`frontend/.env`)
-| Variable | Default Value | Description |
-| :--- | :--- | :--- |
-| `VITE_API_BASE_URL` | `http://localhost:8000` | Backend API Base URL |
+
+| Variable | Default | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `VITE_API_BASE_URL` | `http://localhost:8000` | No | Base URL of the backend API |
 
 ---
 
-## 10. API Reference & cURL Examples
-
-### `GET /health`
-Verifies backend status and model readiness.
-```bash
-curl -X GET "http://localhost:8000/health"
-```
-**Response:**
-```json
-{
-  "status": "ok",
-  "model_loaded": true,
-  "version": "1.0.0"
-}
-```
-
-### `POST /predict`
-Generates house price prediction for a property listing.
-```bash
-curl -X POST "http://localhost:8000/predict" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "location": "bangalore",
-    "carpet_area_sqft": 1250.0,
-    "floor_num": 3,
-    "bathroom": 2,
-    "balcony": 1,
-    "furnishing": "Semi-Furnished",
-    "transaction": "Resale",
-    "ownership": "Freehold",
-    "facing": "East"
-  }'
-```
-**Response:**
-```json
-{
-  "predicted_price": 8945200.0,
-  "formatted_price_inr": "₹89.45 Lac",
-  "price_per_sqft": 7156.16
-}
-```
-
----
-
-## 11. Testing
-
-The backend includes automated integration tests using `pytest` and `fastapi.testclient.TestClient`.
+## Testing
 
 ```bash
 cd backend
-python -m pytest tests/test_prediction.py -v
+python -m pytest tests/ -v
 ```
-**Test Coverage Includes:**
-- `test_health_endpoint`: Asserts HTTP 200 and model loaded flag.
-- `test_predict_valid_request`: Asserts HTTP 200, valid INR prediction, and currency formatting.
-- `test_predict_unknown_location_fallback`: Asserts graceful fallback for unseen locations.
-- `test_predict_invalid_area`: Asserts HTTP 422 for invalid/zero area.
-- `test_predict_missing_required_fields`: Asserts HTTP 422 for missing required payload keys.
+
+14 automated tests cover:
+
+- **Authentication** (`test_auth.py`, 8 tests) — registration, duplicate emails, login, invalid credentials, `/auth/me`, unauthorized requests.
+- **Prediction** (`test_prediction.py`, 6 tests) — health check, authenticated prediction, unauthorized rejection, unknown-location fallback, invalid input handling.
 
 ---
 
-## 12. Docker Deployment
+## Engineering Notes
 
-Deploy the backend in a containerized environment:
-
-```bash
-cd backend
-docker build -t house-price-backend .
-docker run -p 8000:8000 house-price-backend
-```
+- **Serialized preprocessing + model as one pipeline:** bundling the `ColumnTransformer` and `RandomForestRegressor` into a single object means the exact transformations fit during training are the ones applied at inference — there's no separate preprocessing code path that could drift out of sync.
+- **Why Random Forest:** it outperformed Linear Regression and Gradient Boosting on this dataset across every metric evaluated, and its ensemble of trees handles the non-linear relationships between carpet area, floor, and location tier better than a linear model.
+- **Why SQLite:** the application only needs to persist user accounts for authentication; a file-based database keeps local setup and testing simple without requiring a separate database server.
 
 ---
 
-## 13. Limitations & Future Improvements
+## Limitations & Future Improvements
 
-### Current Limitations
-1. **Unlisted Amenities**: Features like private pools, modular kitchen upgrades, and gated security access are captured only indirectly through the location and furnishing proxies.
-2. **Temporal Market Shifts**: Dataset does not include temporal price indices for inflationary spikes across recent quarters.
+**Current limitations:**
 
-### Future Improvements
-1. **NLP Embeddings on Listing Descriptions**: Extract fine-grained luxury sentiment from raw property description texts using lightweight Transformer embeddings.
-2. **Interactive Map Interface**: Integrate Mapbox/Leaflet to visualize price-per-sqft heatmaps across Indian cities.
-3. **Automated Retraining CI/CD Pipeline**: Implement continuous model registry tracking using MLflow.
+- **Historical training data** — predictions reflect patterns present in the training dataset and may not capture recent market shifts.
+- **Top-50 location aggregation** — locations outside the top 50 metropolitan centers fall back to a general `'other'` category, reducing precision for smaller towns.
+- **No explainability layer in the UI** — per-prediction feature attributions are not currently surfaced to the user.
+
+---
+
+## Author
+
+**Mostafa Mohamed Abdelhady Elsayed**
+
+Artificial Intelligence Engineering Student  
+New Ismailia National University
+
+- GitHub: [mostafaaljawysh](https://github.com/mostafaaljawysh)
+- LinkedIn: [Mostafa Mohamed Aljawysh](https://www.linkedin.com/in/mostafa-mohamed-aljawysh/)
+- Email: aljawysh33@gmail.com
+
+---

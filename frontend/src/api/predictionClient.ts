@@ -11,28 +11,30 @@ export class ApiError extends Error {
   }
 }
 
+function getToken(): string | null {
+  return localStorage.getItem('auth_token');
+}
+
 export async function checkHealth(): Promise<HealthResponse> {
   const response = await fetch(`${BASE_URL}/health`, {
     method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers: { 'Content-Type': 'application/json' },
   });
-
   if (!response.ok) {
     throw new ApiError(`Health check failed with status: ${response.status}`, response.status);
   }
-
   return response.json();
 }
 
 export async function predictPrice(data: PredictionRequest): Promise<PredictionResponse> {
+  const token = getToken();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
   try {
     const response = await fetch(`${BASE_URL}/predict`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers,
       body: JSON.stringify(data),
     });
 
@@ -47,9 +49,7 @@ export async function predictPrice(data: PredictionRequest): Promise<PredictionR
             errorDetail = String(errorData.detail);
           }
         }
-      } catch {
-        // use fallback message
-      }
+      } catch { /* use fallback */ }
       throw new ApiError(errorDetail, response.status);
     }
 

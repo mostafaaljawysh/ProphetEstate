@@ -99,20 +99,18 @@ export const PredictionForm: React.FC = () => {
 
   return (
     <div className="form-card overflow-hidden">
-      {/* Card Header */}
-      <div className="px-6 py-5 flex items-center justify-between">
-        <h2 className="font-heading font-semibold text-lg text-[var(--text)] tracking-tight">
-          Property Valuation Form
-        </h2>
-        {/* Model Ready Status Indicator */}
-        <div className="flex items-center space-x-2 text-xs text-[var(--text-faint)] font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>Model ready</span>
+      {/* Card Header with brass indicator bar */}
+      <div className="px-6 py-5 flex items-center border-b border-[var(--line)]">
+        <div className="flex items-center space-x-3">
+          <span className="w-1 h-5 rounded-[2px] bg-[#c9a24a]" />
+          <h2 className="font-serif-heading font-normal text-lg text-[var(--text)] tracking-tight">
+            Property Valuation Form
+          </h2>
         </div>
       </div>
 
       {apiError && (
-        <div className="mx-6 mb-4 p-3 bg-red-950/40 border border-red-800/60 rounded-xl flex items-start space-x-3 text-red-200 text-xs">
+        <div className="mx-6 mb-4 mt-4 p-3 bg-red-950/40 border border-red-800/60 rounded flex items-start space-x-3 text-red-200 text-xs font-mono-stat">
           <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0" />
           <p>{apiError}</p>
         </div>
@@ -137,7 +135,7 @@ export const PredictionForm: React.FC = () => {
                 </option>
               ))}
             </select>
-            {errors.location && <p className="text-[11px] text-red-400 mt-1">{errors.location}</p>}
+            {errors.location && <p className="text-[11px] font-mono-stat text-red-400 mt-1">{errors.location}</p>}
           </div>
 
           {/* Carpet Area */}
@@ -153,7 +151,7 @@ export const PredictionForm: React.FC = () => {
               step="any"
               className="form-input"
             />
-            {errors.carpet_area_sqft && <p className="text-[11px] text-red-400 mt-1">{errors.carpet_area_sqft}</p>}
+            {errors.carpet_area_sqft && <p className="text-[11px] font-mono-stat text-red-400 mt-1">{errors.carpet_area_sqft}</p>}
           </div>
 
           {/* Floor Level */}
@@ -169,7 +167,7 @@ export const PredictionForm: React.FC = () => {
               placeholder="0 for Ground"
               className="form-input"
             />
-            {errors.floor_num && <p className="text-[11px] text-red-400 mt-1">{errors.floor_num}</p>}
+            {errors.floor_num && <p className="text-[11px] font-mono-stat text-red-400 mt-1">{errors.floor_num}</p>}
           </div>
 
           {/* Bathrooms */}
@@ -184,7 +182,7 @@ export const PredictionForm: React.FC = () => {
               max="20"
               className="form-input"
             />
-            {errors.bathroom && <p className="text-[11px] text-red-400 mt-1">{errors.bathroom}</p>}
+            {errors.bathroom && <p className="text-[11px] font-mono-stat text-red-400 mt-1">{errors.bathroom}</p>}
           </div>
 
           {/* Balconies */}
@@ -199,7 +197,7 @@ export const PredictionForm: React.FC = () => {
               max="20"
               className="form-input"
             />
-            {errors.balcony && <p className="text-[11px] text-red-400 mt-1">{errors.balcony}</p>}
+            {errors.balcony && <p className="text-[11px] font-mono-stat text-red-400 mt-1">{errors.balcony}</p>}
           </div>
 
           {/* Furnishing */}
@@ -269,12 +267,12 @@ export const PredictionForm: React.FC = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 btn-accent text-sm flex items-center justify-center space-x-2 font-heading"
+            className="w-full py-3.5 px-6 btn-brass text-sm flex items-center justify-center space-x-2"
           >
             {loading ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin text-white" />
-                <span>Calculating Valuation...</span>
+                <Loader2 className="w-4 h-4 animate-spin text-[#10151b]" />
+                <span>Computing Valuation...</span>
               </>
             ) : (
               <>
