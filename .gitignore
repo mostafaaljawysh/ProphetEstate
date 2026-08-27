@@ -70,3 +70,4 @@ data/*.csv
 notebook_debug.txt
 generate_and_train.py
 .pytest_cache/
+backend/models/house_price.pkl
