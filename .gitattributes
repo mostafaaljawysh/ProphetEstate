@@ -1,0 +1,2 @@
+backend/models/house_price.pkl filter=lfs diff=lfs merge=lfs -text
+notebooks/models/house_price.pkl filter=lfs diff=lfs merge=lfs -text
